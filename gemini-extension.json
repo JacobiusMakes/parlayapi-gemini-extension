@@ -1,0 +1,11 @@
+{
+  "name": "parlay-board",
+  "version": "1.0.0",
+  "description": "Check how many NBA events ParlayAPI's public sports board currently lists.",
+  "mcpServers": {
+    "parlay-board": {
+      "httpUrl": "https://parlay-api.com/mcp/http",
+      "includeTools": ["parlayapi_live_sports"]
+    }
+  }
+}

@@ -1,0 +1,10 @@
+description = "Check the NBA event count on ParlayAPI’s public board."
+prompt = """
+Call parlayapi_live_sports once with an empty argument object. Use only its response.
+Find the row whose key is exactly basketball_nba. If exactly one row matches and
+event_count is a nonnegative integer, report the count, including zero. If no row
+matches, say the NBA was absent from this board response. If the response is
+malformed, the count is unusable or multiple rows match, say the count is unknown.
+On a tool error, report the failure and stop. Identify the public ParlayAPI sports
+board as the source. A board count alone gives no price or bookmaker coverage.
+"""
