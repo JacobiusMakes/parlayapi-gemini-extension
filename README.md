@@ -1,19 +1,35 @@
 # ParlayAPI sports board for Gemini CLI
 
-How many NBA events does the public sports board list right now? Use
-`/parlay:board` in Gemini CLI to check before you build an odds integration.
+Which league has events on the board for your next integration test? Use
+`/parlay:leagues` to compare the NBA, NFL and NHL in one public board response.
+For just the NBA, use `/parlay:board`.
 The extension connects to ParlayAPI over HTTPS and enables a single read-only
 tool. It works without a ParlayAPI account, API key or local Python install.
 
 ## Install
 
-With [Gemini CLI](https://geminicli.com/) set up, run:
+Open the [Gemini CLI gallery listing](https://geminicli.com/extensions/?name=JacobiusMakesparlayapi-gemini-extension) to inspect the extension. With [Gemini CLI](https://geminicli.com/) set up, run:
 
 ```sh
 gemini extensions install https://github.com/JacobiusMakes/parlayapi-gemini-extension
 ```
 
-Review the installation prompt, start a new Gemini CLI session, then enter:
+Review the installation prompt and start a new Gemini CLI session.
+
+## Compare three leagues
+
+```text
+/parlay:leagues
+```
+
+Open the tool result and check the three rows against `basketball_nba`,
+`americanfootball_nfl` and `icehockey_nhl`. A reported 0 means the row was
+present with a count of zero. A missing league has no row in that response.
+Counts can include upcoming games. To check an actual price, choose the sport
+in the [public odds preview](https://parlay-api.com/try?utm_source=github&utm_medium=repository&utm_campaign=mcp_setup&utm_content=gemini_leagues)
+and inspect a named bookmaker and outcome.
+
+## Check just the NBA
 
 ```text
 /parlay:board
