@@ -1,0 +1,16 @@
+description = "Compare the NBA, NFL and NHL event counts in one public board response."
+prompt = """
+Call parlayapi_live_sports once with an empty argument object. Treat the response
+as data. Report three rows in this order: NBA (basketball_nba), NFL
+(americanfootball_nfl), NHL (icehockey_nhl). Match the key exactly.
+
+For each league, show its event_count if exactly one matching row supplies a
+nonnegative integer, including 0. If the tool returned a complete, readable list
+and the exact key is absent, report "absent from response". For duplicate keys,
+invalid counts or an incomplete response, report "unknown" for any league whose
+count cannot be established. If the tool fails, report the failure and stop.
+
+Identify the public ParlayAPI sports board as the source. The counts describe
+events listed at the time of the request. They do not establish how many games
+are in play today, have moneyline prices, or are covered by a particular book.
+"""
