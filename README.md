@@ -6,6 +6,8 @@ For just the NBA, use `/parlay:board`.
 The extension connects to ParlayAPI over HTTPS and enables a single read-only
 tool. It works without a ParlayAPI account, API key or local Python install.
 
+For a different league, [find its exact sport key](https://jacobiusmakes.github.io/parlayapi-notebooks/league-key-finder/). Select **Load public board**, search by name and copy the MCP prompt. Once connected, paste it into Gemini CLI to check that key with the same public tool. The two snapshots can differ.
+
 ## Install
 
 Open the [Gemini CLI gallery listing](https://geminicli.com/extensions/?name=JacobiusMakesparlayapi-gemini-extension) to inspect the extension. With [Gemini CLI](https://geminicli.com/) set up, run:
