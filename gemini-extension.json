@@ -1,13 +1,38 @@
 {
   "name": "parlay-board",
-  "version": "1.1.0",
-  "description": "Compare NBA, NFL and NHL event counts on the public ParlayAPI sports board in one request.",
+  "version": "1.2.0",
+  "description": "Sports odds API for Gemini CLI: moneylines, spreads, totals and player props from about 30 sportsbooks, exchanges and fantasy apps. Free key, 1,000 credits a month.",
+  "contextFileName": "GEMINI.md",
+  "settings": [
+    {
+      "name": "ParlayAPI key",
+      "description": "Optional. Free key from https://parlay-api.com/signup. Leave empty to use only the keyless tools.",
+      "envVar": "PARLAY_API_KEY",
+      "sensitive": true
+    }
+  ],
   "mcpServers": {
     "parlay-board": {
-      "httpUrl": "https://parlay-api.com/mcp/http",
+      "url": "https://parlay-api.com/mcp/http",
+      "type": "http",
       "includeTools": [
-        "parlayapi_live_sports"
-      ]
+        "parlayapi_live_sports",
+        "parlayapi_live_search",
+        "parlayapi_live_command_center",
+        "parlayapi_list_sports",
+        "parlayapi_book_coverage",
+        "parlayapi_source_quality",
+        "parlayapi_get_pricing",
+        "parlayapi_account_info",
+        "parlayapi_get_odds",
+        "parlayapi_get_props",
+        "parlayapi_best_line",
+        "parlayapi_consensus",
+        "parlayapi_find_arbitrage",
+        "parlayapi_find_ev",
+        "parlayapi_find_middles"
+      ],
+      "headers": { "Authorization": "Bearer ${PARLAY_API_KEY}" }
     }
   }
 }
