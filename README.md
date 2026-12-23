@@ -5,6 +5,9 @@ Which league has events on the board for your next integration test? Use
 For just the NBA, use `/parlay:board`.
 The extension connects to ParlayAPI over HTTPS and enables a single read-only
 tool. It works without a ParlayAPI account, API key or local Python install.
+It reports event counts only. For odds and player props, use the
+[ParlayAPI MCP server](https://github.com/JacobiusMakes/parlay-api-mcp) with a key:
+free 1,000 credits a month, no card, or $5 a month for 20,000.
 
 For a different league, [find its exact sport key](https://jacobiusmakes.github.io/parlayapi-notebooks/league-key-finder/). Select **Load public board**, search by name and copy the MCP prompt. Once connected, paste it into Gemini CLI to check that key with the same public tool. The two snapshots can differ.
 
