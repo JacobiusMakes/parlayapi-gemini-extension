@@ -3,6 +3,9 @@
 Which league has events on the board for your next integration test? Use
 `/parlay:leagues` to compare the NBA, NFL and NHL in one public board response.
 For just the NBA, use `/parlay:board`.
+
+**Football 1X2** · [LaLiga en español](#laliga) · [Brasileirão em português](#brasileirão)
+
 The extension connects to the hosted ParlayAPI MCP server. The live sports list, team and player search, board
 preview, book coverage and pricing tools work without a key. For odds, player props and the full sports list, paste
 a key when Gemini CLI asks ([free 1,000 credits a month, no card](https://parlay-api.com/signup); $5 a month for
@@ -16,7 +19,7 @@ On Antigravity CLI, Google's [migration guide](https://antigravity.google/docs/c
 
 For example, ask: "Which book has the best Knicks moneyline tonight?"
 
-- Without a key, the public preview shows the best price for each side and the book that has it. That book can be
+- Without a key, the public preview can show home and away prices with the quoting books. A listed book can be
   outside the US. The odds tools answer that a key is needed.
 - With a key, Gemini can compare US books for the game and name the best one. A moneyline request for US books costs
   1 credit. Each extra market or region adds to it, a page of player props costs 3, and the arbitrage and +EV tools
@@ -41,6 +44,53 @@ To add or change the key later:
 ```sh
 gemini extensions config parlay-board PARLAY_API_KEY
 ```
+
+## LaLiga
+
+Ejecuta `/parlay:laliga` sin clave de ParlayAPI. En la prueba del 29 de diciembre de 2026,
+la vista previa del Real Madrid contra el Getafe mostraba una casa para el local y otra para el
+visitante. ¿Y el empate? No aparecía en la ficha. Si el partido acaba 1-1, pierdes las dos apuestas
+a ganador. [Practica con un 1X2 de la Premier League](https://parlay-api.com/tools/cuotas-futbol-1x2?utm_source=gemini_cli&utm_medium=extension&utm_campaign=gemini_1x2_es&utm_content=lesson).
+
+Para buscar las tres cuotas de una misma casa, configura la clave en la terminal como se indica en
+[Install](#install). Pega solo esta consulta en Gemini (1 crédito). El filtro europeo no garantiza casas españolas.
+
+```text
+Consulta parlayapi_get_odds una sola vez con
+{"sport_key": "soccer_spain_la_liga", "markets": "h2h", "regions": "eu", "odds_format": "decimal"}.
+En el primer partido de LaLiga con un 1X2 completo, muestra partido, hora, casa
+y cuotas decimales de local, empate y visitante de un único mercado h2h de esa casa.
+Si no puedes comprobar los tres resultados, di qué falta. No reintentes.
+```
+
+Si consultas la API directamente durante 3 horas al día, 12 días al mes, cada 5 minutos son
+[432 créditos al mes con Free](https://parlay-api.com/signup?utm_source=gemini_cli&utm_medium=extension&utm_campaign=gemini_1x2_es&utm_content=free_300s). Cada 30 segundos son
+[4.320 créditos con Starter por 5 USD al mes](https://parlay-api.com/signup?tier=starter&billing_interval=month&utm_source=gemini_cli&utm_medium=extension&utm_campaign=gemini_1x2_es&utm_content=starter_30s). Cuenta una región, un mercado y un crédito
+por consulta facturable. Suma por separado otras llamadas y reintentos facturables.
+
+## Brasileirão
+
+Use `/parlay:brasileirao` sem chave da ParlayAPI. No teste de 29 de dezembro de 2026, a prévia
+voltou sem jogos. Isso só descreve aquela consulta. Para testar o cálculo agora, imagine +150 para o
+mandante e +180 para o visitante. As probabilidades implícitas somam 75,7%. Parece arbitragem até
+você lembrar que um empate derruba as duas apostas. [Veja os três resultados em um jogo da Premier League](https://parlay-api.com/tools/odds-futebol-1x2?utm_source=gemini_cli&utm_medium=extension&utm_campaign=gemini_1x2_br&utm_content=lesson).
+
+Para buscar o 1X2 do Brasileirão, configure a chave no terminal conforme a seção [Install](#install).
+Cole apenas a pergunta abaixo no Gemini (1 crédito). Escolhemos a região europeia para consultar casas dessa região
+em jogos do Brasil. A consulta não mede a cobertura das casas brasileiras.
+
+```text
+Chame parlayapi_get_odds uma só vez com
+{"sport_key": "soccer_brazil_campeonato", "markets": "h2h", "regions": "eu", "odds_format": "decimal"}.
+No primeiro jogo do Brasileirão com 1X2 completo, mostre os times, horário, casa
+e odds decimais de mandante, empate e visitante de um único mercado h2h dessa casa.
+Se não puder confirmar os três resultados, diga o que falta. Não repita a consulta.
+```
+
+Se você fizer a mesma consulta direto na API por 3 horas em cada um de 12 dias no mês, a cada 5 minutos
+são [432 créditos por mês no Free](https://parlay-api.com/signup?utm_source=gemini_cli&utm_medium=extension&utm_campaign=gemini_1x2_br&utm_content=free_300s). A cada 30 segundos são
+[4.320 créditos no Starter por US$ 5 ao mês](https://parlay-api.com/signup?tier=starter&billing_interval=month&utm_source=gemini_cli&utm_medium=extension&utm_campaign=gemini_1x2_br&utm_content=starter_30s). A conta considera uma região, um mercado
+e um crédito por consulta cobrada. Some outras chamadas e novas tentativas cobradas à parte.
 
 ## Compare three leagues
 
@@ -81,8 +131,8 @@ the response and other client integrations.
 
 - **"No ParlayAPI key available for this call"**: the tool needs a key. Add it with the command under Install and
   start a new session. The message also shows setup steps for other clients, which you can skip here.
-- **No games or no prices for a league**: nothing is listed for it right now, for example between seasons. Ask which
-  sports have events now.
+- **No games or no prices for a league**: a successful empty list means zero rows for that request. An error or
+  incomplete response leaves the count unknown.
 - **`OUT_OF_USAGE_CREDITS`**: this month's credits are used up. There is no automatic overage billing. Wait for the
   monthly reset or change plan in your [dashboard](https://parlay-api.com/dashboard).
 
