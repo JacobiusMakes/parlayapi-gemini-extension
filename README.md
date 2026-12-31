@@ -133,8 +133,29 @@ the response and other client integrations.
   start a new session. The message also shows setup steps for other clients, which you can skip here.
 - **No games or no prices for a league**: a successful empty list means zero rows for that request. An error or
   incomplete response leaves the count unknown.
-- **`OUT_OF_USAGE_CREDITS`**: this month's credits are used up. There is no automatic overage billing. Wait for the
-  monthly reset or change plan in your [dashboard](https://parlay-api.com/dashboard).
+- **`OUT_OF_USAGE_CREDITS` or `CREDIT_LIMIT_REACHED`** — Pause metered calls. You can have two credits left
+  and still get refused on a three-credit request. Check usage for the key you used and the reset time, if shown.
+  If a payment issue reduced your allowance, check billing first.
+- **`BILLING_PAST_DUE_SOFT_CAP`** — Open [billing](https://parlay-api.com/dashboard/billing) privately to check the
+  outstanding payment. Keep keys and invoice links out of chat.
+- **ParlayAPI 429** — Slow down and wait for the indicated delay, if supplied. A rate limit says nothing about
+  your remaining monthly credits. A generic 402 or 403 alone also leaves the cause unclear.
+
+### Will my next month fit?
+
+Take one sport, one moneyline market and one region at one credit per call. For three hours on each of 12 days,
+[every five minutes](https://parlay-api.com/cost?sports=1&markets=1&regions=1&live=0&every=300&days=12&hours=3&utm_medium=extension&utm_campaign=gemini_allowance&utm_content=slow)
+uses 432 credits and fits Free.
+[Every 30 seconds](https://parlay-api.com/cost?sports=1&markets=1&regions=1&live=0&every=30&days=12&hours=3&utm_medium=extension&utm_campaign=gemini_allowance&utm_content=fast)
+uses 4,320 and fits Starter. Count other calls, extra pages and billable retries separately.
+
+If you need more room, [compare plans on your current account](https://parlay-api.com/upgrade).
+You can also wait for the allowance to reset.
+
+### Already installed?
+
+Run `gemini extensions update parlay-board` and review any prompts. Check the version with
+`gemini extensions list` (the credit guidance is in 1.3.1). Start a new session after updating.
 
 ## Remove
 
