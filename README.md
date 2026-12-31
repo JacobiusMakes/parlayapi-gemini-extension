@@ -53,7 +53,7 @@ visitante. ¿Y el empate? No aparecía en la ficha. Si el partido acaba 1-1, pie
 a ganador. [Practica con un 1X2 de la Premier League](https://parlay-api.com/tools/cuotas-futbol-1x2?utm_source=gemini_cli&utm_medium=extension&utm_campaign=gemini_1x2_es&utm_content=lesson).
 
 Para buscar las tres cuotas de una misma casa, configura la clave en la terminal como se indica en
-[Install](#install). Pega solo esta consulta en Gemini (1 crédito). El filtro europeo no garantiza casas españolas.
+[Install](#install). Pega solo esta consulta en Gemini (1 crédito). LaLiga indica la competición. El filtro `eu` selecciona casas europeas. Según el [informe de regiones](https://parlay-api.com/v1/meta/regions) del 31 de diciembre de 2026, el mercado español está fuera de la cobertura de ese filtro. Si necesitas una cuota local española, consulta el [catálogo español](https://parlay-api.com/v1/meta/book-catalog?class=es) antes de gastar créditos. El 31 de diciembre a las 20:21 UTC, ninguna de las seis claves españolas registraba actividad en las 24 horas anteriores según los recuentos disponibles. Comprueba el campo `live` de cada fila. El total global incluye otros países. [Revisa las fuentes de LaLiga sin clave](https://parlay-api.com/tools/la-liga-api?utm_source=gemini_cli&utm_medium=extension&utm_campaign=gemini_1x2_es&utm_content=coverage).
 
 ```text
 Consulta parlayapi_get_odds una sola vez con
@@ -77,7 +77,7 @@ você lembrar que um empate derruba as duas apostas. [Veja os três resultados e
 
 Para buscar o 1X2 do Brasileirão, configure a chave no terminal conforme a seção [Install](#install).
 Cole apenas a pergunta abaixo no Gemini (1 crédito). Escolhemos a região europeia para consultar casas dessa região
-em jogos do Brasil. A consulta não mede a cobertura das casas brasileiras.
+em jogos do Brasil. O Brasileirão identifica a competição. Se você precisa de casas brasileiras, consulte o [catálogo brasileiro](https://parlay-api.com/v1/meta/book-catalog?class=br) antes de usar créditos. Em 31 de dezembro de 2026, o [relatório de regiões](https://parlay-api.com/v1/meta/regions) indicava que o filtro `br` não selecionava nenhuma casa específica do Brasil. Às 20:21 UTC desse dia, nenhuma das oito chaves brasileiras tinha atividade registrada nas 24 horas anteriores nas contagens disponíveis. Confira `live` em cada linha. O total geral inclui outros países.
 
 ```text
 Chame parlayapi_get_odds uma só vez com
@@ -155,7 +155,7 @@ You can also wait for the allowance to reset.
 ### Already installed?
 
 Run `gemini extensions update parlay-board` and review any prompts. Check the version with
-`gemini extensions list` (the credit guidance is in 1.3.1). Start a new session after updating.
+`gemini extensions list` (local source checks require 1.3.2 or newer). Start a new session after updating.
 
 ## Remove
 

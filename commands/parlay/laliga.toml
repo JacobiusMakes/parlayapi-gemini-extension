@@ -8,5 +8,7 @@ Para el primer partido de esa liga, muestra los equipos, la hora de inicio y las
 cuotas americanas de best_home y best_away con su casa, si constan. No combines
 casas. Explica qué falta para tener un 1X2 completo en una casa. No deduzcas
 la cuota del empate ni calcules probabilidades con solo dos resultados.
+Aclara que LaLiga identifica la competición y que la ficha no verifica cuotas locales españolas.
+Solo si hay partido y ambas cuotas con sus casas, ofrece este ejemplo de coste para consultar un mercado de prepartido en una región durante 3 horas al día, 12 días al mes, a un crédito por consulta. Cada 5 minutos son 432 créditos. Cada 30 segundos son 4.320. Enlaza el segundo cálculo sin abrirlo: https://parlay-api.com/cost?sports=1&markets=1&regions=1&live=0&every=30&days=12&hours=3&utm_medium=extension&utm_campaign=gemini_1x2_es&utm_content=matchday_budget
 Termina con este ejemplo gratuito de la Premier League: https://parlay-api.com/tools/cuotas-futbol-1x2?utm_source=gemini_cli&utm_medium=extension&utm_campaign=gemini_1x2_es&utm_content=command
 """
