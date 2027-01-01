@@ -1,12 +1,12 @@
 {
   "name": "parlay-board",
-  "version": "1.3.2",
+  "version": "1.3.3",
   "description": "Sports odds API for Gemini CLI: moneylines, spreads, totals and player props from about 30 sportsbooks, exchanges and fantasy apps. Free key, 1,000 credits a month.",
   "contextFileName": "GEMINI.md",
   "settings": [
     {
       "name": "ParlayAPI key",
-      "description": "Optional. Free key from https://parlay-api.com/signup. Leave empty to use only the keyless tools.",
+      "description": "Optional. Leave blank for public tools. Use your saved key if you have an account. New here? https://parlay-api.com/signup",
       "envVar": "PARLAY_API_KEY",
       "sensitive": true
     }

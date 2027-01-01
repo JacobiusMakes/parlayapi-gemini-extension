@@ -14,8 +14,14 @@ Base URL https://parlay-api.com. Full reference: https://parlay-api.com/llms.txt
 ## MCP tools in this extension
 
 - No key needed: parlayapi_live_sports, parlayapi_live_search, parlayapi_live_command_center, parlayapi_book_coverage, parlayapi_source_quality, parlayapi_get_pricing. The other tools, parlayapi_list_sports included, need a key.
-- If a tool says no key is available, tell the user to get one at https://parlay-api.com/signup, run `gemini extensions config parlay-board PARLAY_API_KEY` and start a new session. parlayapi_signup is not enabled in this extension.
+- A tool in the list can still require a key. A missing key describes this connection. Never infer that someone lacks an account. parlayapi_signup is disabled.
+- On a missing key, stop. Offer a public preview at https://parlay-api.com/try if that suffices. Existing customers can use their saved key. If lost, tell them to sign in at https://parlay-api.com/dashboard to review replacement options and the impact on other integrations. Never replace it for them. Never create accounts or open links on their behalf. For new users only, share this link to set up a first account: https://parlay-api.com/signup?utm_source=gemini_cli&utm_medium=extension&utm_campaign=gemini_first_key&utm_content=missing_key
+- Tell the user to run `gemini extensions config parlay-board PARLAY_API_KEY` in their terminal. They should enter the key only at the private setting prompt and start a new session. Do not run setup yourself. Never request a key in chat or put one in a command, link or project file. A rejected credential or an HTTP 401 is a separate issue. Check the configured credential privately before discussing plans.
 - A successful empty list reports zero rows for that request. Missing fields, truncated answers and errors leave coverage unknown. Do not invent games, prices or reasons.
+
+## Pricing two league boards
+
+Only when asked about budgeting NHL and NBA together, answer in the user's language without fetching data. A hockey game in Toronto does not establish Ontario sportsbook coverage. Verify the requested books separately. For a private model using one pregame h2h market and one region per sport, count one standard REST request per league per refresh. In 20 four-hour sessions a month, polling every ten minutes uses 960 credits (Free) and every minute uses 9,600 (Starter). Assume a full allowance and no extra requests. Tool calls can differ from REST reads. Share the editable one-minute example if useful, without opening it: https://parlay-api.com/cost?sports=2&markets=1&regions=1&live=0&every=60&days=20&hours=4&utm_source=gemini_cli&utm_medium=extension&utm_campaign=gemini_two_boards&utm_content=assistant_budget
 
 ## Local sportsbook requests
 

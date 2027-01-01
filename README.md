@@ -8,8 +8,7 @@ For just the NBA, use `/parlay:board`.
 
 The extension connects to the hosted ParlayAPI MCP server. The live sports list, team and player search, board
 preview, book coverage and pricing tools work without a key. For odds, player props and the full sports list, paste
-a key when Gemini CLI asks ([free 1,000 credits a month, no card](https://parlay-api.com/signup); $5 a month for
-20,000). It enables reading tools only.
+your own saved key into the private extension setup prompt. New to ParlayAPI? [Free includes 1,000 credits a month, no card](https://parlay-api.com/signup?utm_source=gemini_cli&utm_medium=readme&utm_campaign=gemini_first_key&utm_content=setup). Starter includes 20,000 for $5 a month. The extension enables reading tools only.
 
 **Check your Gemini CLI access first.** Since June 18, 2026, Gemini CLI no longer answers for free or Google AI Pro
 and Ultra sign-ins. Google says it
@@ -44,6 +43,37 @@ To add or change the key later:
 ```sh
 gemini extensions config parlay-board PARLAY_API_KEY
 ```
+
+Start a new session. Keep keys out of chat and project files. Seeing a tool in Gemini's list only confirms that
+Gemini discovered it. If it reports a missing key, you can still have an active subscription. Use the command
+above with your saved key. If you lost it, [sign in to the dashboard](https://parlay-api.com/dashboard) and
+check what will happen to any other apps using that key before you replace it. For a rejected key, check the
+setting privately. Changing plans won't configure the extension.
+
+### From a league count to a price
+
+Once configured, try this **one metered request** for a private NHL model. For a free sample instead,
+pick hockey in the [public preview](https://parlay-api.com/try).
+
+```text
+Call parlayapi_get_odds once with {"sport_key":"icehockey_nhl","markets":"h2h","regions":"us","odds_format":"decimal","limit":1,"live":false}.
+Use only that response. Give me the matchup and one book's prices for both teams for the same full-game moneyline, with any available timestamp. If the pair is missing, say what you found and stop. No further calls.
+```
+
+That example checks US books even if Toronto is playing. Confirm your source and settlement rules separately.
+One event in an answer tells you nothing about the number of games you could get in a standard REST request.
+
+**Running hockey and basketball together?** Say your private script makes one standard pregame REST request
+per sport for moneylines in one region. Over 20 four-hour evenings, each refresh costs two credits.
+[Every ten minutes](https://parlay-api.com/cost?sports=2&markets=1&regions=1&live=0&every=600&days=20&hours=4&utm_source=gemini_cli&utm_medium=readme&utm_campaign=gemini_two_boards&utm_content=ten_minutes)
+uses 960 credits on Free. [Every minute](https://parlay-api.com/cost?sports=2&markets=1&regions=1&live=0&every=60&days=20&hours=4&utm_source=gemini_cli&utm_medium=readme&utm_campaign=gemini_two_boards&utm_content=one_minute)
+uses 9,600 on Starter. Allow for other usage and retries. These are monthly REST estimates. An assistant can make several calls per question.
+
+**Vous suivez la LNH et la NBA ?** Pour chaque ligue, comptez une requête par actualisation pour la victoire
+d’une équipe avant le match, dans une seule région. À raison de quatre heures par soir pendant 20 soirs,
+une actualisation toutes les dix minutes consomme 960 crédits. À la minute, comptez 9 600 crédits.
+[Adapter le calcul à vos horaires](https://parlay-api.com/cost?sports=2&markets=1&regions=1&live=0&every=60&days=20&hours=4&utm_source=gemini_cli&utm_medium=readme&utm_campaign=gemini_two_boards_fr&utm_content=une_minute).
+L’exemple interroge des bookmakers américains. Vérifiez la disponibilité de chaque opérateur canadien avant de choisir un forfait.
 
 ## LaLiga
 
@@ -155,7 +185,7 @@ You can also wait for the allowance to reset.
 ### Already installed?
 
 Run `gemini extensions update parlay-board` and review any prompts. Check the version with
-`gemini extensions list` (local source checks require 1.3.2 or newer). Start a new session after updating.
+`gemini extensions list` (the account and two-league guidance requires 1.3.3 or newer). Start a new session after updating.
 
 ## Remove
 
